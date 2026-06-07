@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TradeBase — DBMS Project Report</title>
+  <style>
+    @page { size: A4; margin: 20mm 18mm; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Times New Roman", Times, serif;
+      font-size: 12pt;
+      line-height: 1.45;
+      color: #111;
+      margin: 0;
+      background: #e8e8e8;
+    }
+    .page {
+      width: 210mm;
+      min-height: 277mm;
+      margin: 12px auto;
+      padding: 18mm 20mm;
+      background: #fff;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+      page-break-after: always;
+      position: relative;
+    }
+    .page:last-child { page-break-after: auto; }
+    .page-num {
+      position: absolute;
+      bottom: 12mm;
+      right: 20mm;
+      font-size: 10pt;
+      color: #555;
+    }
+    h1 { font-size: 22pt; text-align: center; margin: 0 0 8pt; }
+    h2 { font-size: 14pt; margin: 14pt 0 8pt; border-bottom: 1px solid #333; padding-bottom: 3pt; }
+    h3 { font-size: 12pt; margin: 10pt 0 6pt; }
+    p { margin: 0 0 8pt; text-align: justify; }
+    ul, ol { margin: 0 0 8pt; padding-left: 22pt; }
+    li { margin-bottom: 4pt; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8pt 0 12pt;
+      font-size: 10pt;
+    }
+    th, td {
+      border: 1px solid #333;
+      padding: 5pt 6pt;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #f0f0f0; font-weight: bold; }
+    .cover { text-align: center; padding-top: 35mm; }
+    .cover .subtitle { font-size: 14pt; margin: 12pt 0; }
+    .cover .meta { font-size: 12pt; margin-top: 40mm; line-height: 1.8; }
+    .cover .course { font-size: 13pt; font-weight: bold; margin-top: 25mm; }
+    .toc li { margin-bottom: 6pt; }
+    .figure {
+      border: 1px solid #999;
+      padding: 10pt;
+      margin: 10pt 0;
+      font-size: 10pt;
+      background: #fafafa;
+    }
+    .figure-title { font-weight: bold; text-align: center; margin-bottom: 6pt; }
+    pre, code {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 9pt;
+      background: #f5f5f5;
+    }
+    pre {
+      border: 1px solid #ccc;
+      padding: 8pt;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      margin: 8pt 0;
+    }
+    .erd {
+      font-family: Consolas, monospace;
+      font-size: 9pt;
+      line-height: 1.35;
+      white-space: pre;
+    }
+    @media print {
+      body { background: #fff; }
+      .page { margin: 0; box-shadow: none; width: auto; min-height: auto; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<section class="page">
+  <div class="cover">
+    <h1>TRADEBASE</h1>
+    <p class="subtitle">Online Investment &amp; Trading Platform</p>
+    <p class="subtitle"><strong>Database Management System (DBMS) Project Report</strong></p>
+    <p class="course">Course: Database Management Systems</p>
+    <div class="meta">
+      <p><strong>Submitted By:</strong> _________________________________</p>
+      <p><strong>Registration No:</strong> _________________________________</p>
+      <p><strong>Submitted To:</strong> _________________________________</p>
+      <p><strong>Institution:</strong> _________________________________</p>
+      <p><strong>Date:</strong> June 2026</p>
+    </div>
+  </div>
+  <div class="page-num">Page 1</div>
+</section>
+
+<!-- PAGE 2 -->
+<section class="page">
+  <h2>1. Abstract</h2>
+  <p>
+    <strong>TradeBase</strong> is a web-based investment platform developed as a Database Management System project.
+    The system allows registered users to browse and trade in three financial markets—<strong>stocks</strong>,
+    <strong>forex</strong> (foreign exchange), and <strong>market indexes</strong>—through a modern browser interface.
+    All user data, holdings, transactions, and payment or bank transfer details are stored in a relational MySQL database
+    named <strong>test2</strong>, accessed via PHP with prepared statements and transactional integrity.
+  </p>
+  <p>
+    The application supports user registration and login, buying assets with card payment simulation, selling assets with
+    bank account details, and viewing a personal portfolio that lists current holdings and complete buy/sell history.
+    The front end uses HTML5, CSS3 (responsive dark-theme design), and JavaScript; the back end uses PHP 8.x and MySQL/MariaDB
+    on XAMPP. This report describes objectives, system features, database design, implementation, and testing of the project.
+  </p>
+
+  <h2>2. Introduction</h2>
+  <p>
+    With the growth of digital finance, individuals increasingly use online platforms to invest in equities, currencies,
+    and index funds. A well-designed DBMS-backed application must store user profiles securely, record every trade,
+    maintain accurate holdings, and link payments to transactions. <strong>TradeBase</strong> was built to demonstrate
+    these concepts in a practical, academic setting.
+  </p>
+  <p>
+    The project simulates a brokerage-style website where users can explore featured instruments (e.g., Apple, Tesla,
+    EUR/USD, S&amp;P 500), execute buy and sell orders, and review their portfolio. Although prices are static for
+    demonstration, the database layer is fully functional: each buy updates <em>user_holdings</em> and logs rows in
+    <em>transactions</em> and <em>payment_details</em>; each sell reduces holdings and stores bank transfer information
+    in <em>bank_details</em>.
+  </p>
+
+  <h2>3. Objectives</h2>
+  <ol>
+    <li>Design and implement a normalized relational database for users, trades, holdings, and payments.</li>
+    <li>Develop a multi-page web application with separate modules for stocks, forex, and indexes.</li>
+    <li>Implement secure user registration and session-based login using PHP and MySQL.</li>
+    <li>Support buy and sell operations with database transactions (ACID properties).</li>
+    <li>Provide a portfolio view showing holdings and transaction history per user.</li>
+    <li>Apply foreign keys, indexes, and constraints to ensure referential integrity.</li>
+  </ol>
+  <div class="page-num">Page 2</div>
+</section>
+
+<!-- PAGE 3 -->
+<section class="page">
+  <h2>4. Scope &amp; Features</h2>
+  <h3>4.1 Functional Requirements</h3>
+  <table>
+    <tr><th>Module</th><th>Description</th></tr>
+    <tr><td>Registration</td><td>New users register with name, email, phone, password, and gender; data stored in <em>registration</em>.</td></tr>
+    <tr><td>Login / Logout</td><td>Users authenticate with email and password; session stores email for protected pages.</td></tr>
+    <tr><td>Home</td><td>Landing page with overview of stocks, forex, indexes, and quick links to markets.</td></tr>
+    <tr><td>Stocks</td><td>Six stocks (AAPL, MSFT, TSLA, AMZN, GOOGL, META) with Buy and Sell buttons.</td></tr>
+    <tr><td>Forex</td><td>Six currency pairs (EUR/USD, GBP/USD, etc.) with flags and trade actions.</td></tr>
+    <tr><td>Indexes</td><td>Six indexes (S&amp;P 500, Dow Jones, NASDAQ, FTSE, Nikkei, DAX).</td></tr>
+    <tr><td>Buy (Payment)</td><td>User enters quantity and card details; system records transaction and updates holdings.</td></tr>
+    <tr><td>Sell (Transfer)</td><td>User enters quantity and bank details; holdings reduced; sell transaction logged.</td></tr>
+    <tr><td>Portfolio</td><td>Displays current holdings, estimated value, and full buy/sell history.</td></tr>
+    <tr><td>About Us</td><td>Company information, services, and contact details.</td></tr>
+  </table>
+
+  <h3>4.2 Non-Functional Requirements</h3>
+  <ul>
+    <li><strong>Usability:</strong> Modern responsive UI with consistent navigation across pages.</li>
+    <li><strong>Reliability:</strong> MySQL transactions used during buy process to avoid partial updates.</li>
+    <li><strong>Security:</strong> Prepared statements to prevent SQL injection; session checks on sensitive PHP pages.</li>
+    <li><strong>Maintainability:</strong> Separate CSS files (theme, styles, cards, portfolio) and modular PHP scripts.</li>
+  </ul>
+
+  <h2>5. Tools &amp; Technologies</h2>
+  <table>
+    <tr><th>Layer</th><th>Technology</th></tr>
+    <tr><td>Front End</td><td>HTML5, CSS3, JavaScript</td></tr>
+    <tr><td>Back End</td><td>PHP (server-side scripting)</td></tr>
+    <tr><td>Database</td><td>MySQL / MariaDB (database: test2)</td></tr>
+    <tr><td>Server</td><td>Apache (XAMPP on Windows)</td></tr>
+    <tr><td>Design</td><td>Custom dark theme, SVG logos, Google Fonts (DM Sans, Outfit)</td></tr>
+    <tr><td>Admin</td><td>phpMyAdmin for database management</td></tr>
+  </table>
+  <div class="page-num">Page 3</div>
+</section>
+
+<!-- PAGE 4 -->
+<section class="page">
+  <h2>6. Database Design</h2>
+  <p>
+    The database <strong>test2</strong> contains five tables. Redundant legacy tables (accounts, stock_holdings,
+    payment_methods, etc.) were removed to keep a single consistent schema aligned with the PHP application.
+  </p>
+
+  <h3>6.1 Entity–Relationship Overview</h3>
+  <div class="figure">
+    <div class="figure-title">Figure 1: Entity Relationship (Logical View)</div>
+    <pre class="erd">registration (1) ──────&lt; (M) transactions
+     │ email PK              │ user_email FK
+     │                       │
+     ├──────&lt; (M) user_holdings
+     │         user_email FK
+     │
+transactions (1) ──────&lt; (1) payment_details   [for BUY]
+transactions (1) ──────&lt; (1) bank_details      [for SELL]</pre>
+  </div>
+
+  <h3>6.2 Table Structures</h3>
+  <table>
+    <tr><th>Table</th><th>Primary Key</th><th>Main Columns</th></tr>
+    <tr><td>registration</td><td>id</td><td>firstName, lastName, email (UNIQUE), number, password, gender, created_at</td></tr>
+    <tr><td>transactions</td><td>id</td><td>user_email, transaction_type (buy/sell), item_type, item_symbol, quantity, price_per_unit, total_amount, status, transaction_date</td></tr>
+    <tr><td>user_holdings</td><td>id</td><td>user_email, item_type, item_symbol, quantity, purchase_price; UNIQUE (user_email, item_type, item_symbol)</td></tr>
+    <tr><td>payment_details</td><td>id</td><td>transaction_id, payment_method, card_number, expiry_date, cvv, status</td></tr>
+    <tr><td>bank_details</td><td>id</td><td>transaction_id, bank_name, account_number, ifsc_code, account_holder_name, status</td></tr>
+  </table>
+
+  <h3>6.3 Keys, Constraints &amp; Indexes</h3>
+  <ul>
+    <li><strong>Primary keys</strong> on all tables (AUTO_INCREMENT integers).</li>
+    <li><strong>Foreign keys:</strong> transactions.user_email → registration.email; user_holdings.user_email → registration.email; payment_details and bank_details.transaction_id → transactions.id (ON DELETE CASCADE).</li>
+    <li><strong>Indexes:</strong> idx_registration_email, idx_transactions_user, idx_holdings_user for faster lookups.</li>
+    <li><strong>ENUM types</strong> restrict item_type (stock, forex, index) and transaction_type (buy, sell).</li>
+  </ul>
+  <div class="page-num">Page 4</div>
+</section>
+
+<!-- PAGE 5 -->
+<section class="page">
+  <h2>7. System Architecture &amp; File Structure</h2>
+  <h3>7.1 Architecture</h3>
+  <p>
+    The system follows a <strong>three-tier architecture</strong>: (1) Presentation tier—HTML/CSS/JS pages in the browser;
+    (2) Application tier—PHP scripts on Apache; (3) Data tier—MySQL database. User requests flow from browser → PHP → MySQL → PHP → HTML response.
+  </p>
+
+  <h3>7.2 Important Project Files</h3>
+  <table>
+    <tr><th>File</th><th>Purpose</th></tr>
+    <tr><td>index.html, stocks.html, forex.html, indexes.html</td><td>Market browsing pages</td></tr>
+    <tr><td>register.html, connect.php</td><td>User registration form and insert logic</td></tr>
+    <tr><td>Login.html, login_verify.php</td><td>Login form and session creation</td></tr>
+    <tr><td>payment.html, process_payment.php</td><td>Buy flow and database updates</td></tr>
+    <tr><td>transfer.html, process_transfer.php</td><td>Sell flow and bank details</td></tr>
+    <tr><td>check_holdings.php</td><td>JSON API to verify quantity before sell</td></tr>
+    <tr><td>portfolio.php</td><td>Portfolio and transaction history view</td></tr>
+    <tr><td>database_setup.sql</td><td>Full database creation script</td></tr>
+    <tr><td>theme.css, styles.css, cards.css, portfolio.css</td><td>Styling and layout</td></tr>
+    <tr><td>assets/logos/, assets/flags/</td><td>Local SVG icons for stocks and forex</td></tr>
+  </table>
+
+  <h2>8. Implementation Details</h2>
+  <h3>8.1 Buy Process (process_payment.php)</h3>
+  <ol>
+    <li>Verify user session (redirect to login if not set).</li>
+    <li>Start MySQL <code>begin_transaction()</code>.</li>
+    <li>Insert row into <em>transactions</em> with type <strong>buy</strong> and status <strong>pending</strong>.</li>
+    <li>Insert card data into <em>payment_details</em> linked by transaction_id.</li>
+    <li>If holding exists for same asset, UPDATE quantity; else INSERT new <em>user_holdings</em> row.</li>
+    <li>Update transaction and payment status to <strong>completed</strong>; commit.</li>
+    <li>Redirect to transaction_success.html; on error, rollback and display message.</li>
+  </ol>
+
+  <h3>8.2 Sell Process (process_transfer.php)</h3>
+  <ol>
+    <li>Check <em>user_holdings</em> for sufficient quantity.</li>
+    <li>Insert <strong>sell</strong> transaction and <em>bank_details</em>.</li>
+    <li>Decrease or delete holding; mark transaction completed.</li>
+  </ol>
+  <div class="page-num">Page 5</div>
+</section>
+
+<!-- PAGE 6 -->
+<section class="page">
+  <h2>9. User Interface</h2>
+  <p>
+    The interface uses a professional dark theme with gradient accents (blue, cyan, emerald). Features include a sticky
+    navigation bar, card-based asset listings with company logos, green Buy and red Sell buttons, glass-style login/register
+    forms, and tabular portfolio views with color-coded buy/sell badges. The site is responsive for desktop and mobile screens.
+  </p>
+
+  <h2>10. Testing</h2>
+  <table>
+    <tr><th>Test Case</th><th>Expected Result</th><th>Status</th></tr>
+    <tr><td>Register new user</td><td>Row in registration; redirect to login</td><td>Pass</td></tr>
+    <tr><td>Login with valid credentials</td><td>Session created; access to home</td><td>Pass</td></tr>
+    <tr><td>Login with invalid credentials</td><td>Error message on login page</td><td>Pass</td></tr>
+    <tr><td>Buy stock without login</td><td>Redirect to Login.html</td><td>Pass</td></tr>
+    <tr><td>Buy stock (valid quantity &amp; card)</td><td>Holdings updated; transaction logged</td><td>Pass</td></tr>
+    <tr><td>Sell without holdings</td><td>Alert: no shares to sell</td><td>Pass</td></tr>
+    <tr><td>Sell with sufficient quantity</td><td>Holdings reduced; bank_details saved</td><td>Pass</td></tr>
+    <tr><td>View portfolio</td><td>Holdings and history displayed for logged-in user</td><td>Pass</td></tr>
+  </table>
+
+  <h2>11. Installation &amp; Deployment</h2>
+  <ol>
+    <li>Install XAMPP; start Apache and MySQL.</li>
+    <li>Copy project folder to <code>C:\xampp\htdocs\DBMS Project</code>.</li>
+    <li>Import <code>database_setup.sql</code> in phpMyAdmin or run <code>setup_database.php</code> once.</li>
+    <li>Open <code>http://localhost/DBMS%20Project/index.html</code> in a browser.</li>
+    <li>Register, login, trade, and open Portfolio to verify data.</li>
+  </ol>
+
+  <h2>12. Conclusion &amp; Future Work</h2>
+  <p>
+    The <strong>TradeBase</strong> project successfully integrates a relational database with a dynamic web application
+    for simulated investment trading. All core DBMS concepts—tables, keys, relationships, queries, transactions, and
+    integrity constraints—are applied in a real-world style workflow. The system is suitable for demonstration in a
+    DBMS course and can be extended with live price APIs, password hashing (bcrypt), admin dashboards, and email notifications.
+  </p>
+
+  <h2>13. References</h2>
+  <ol>
+    <li>MySQL Documentation — https://dev.mysql.com/doc/</li>
+    <li>PHP Manual — https://www.php.net/manual/en/</li>
+    <li>W3Schools — HTML, CSS, SQL tutorials</li>
+    <li>Course lectures and lab materials on Database Management Systems</li>
+  </ol>
+  <div class="page-num">Page 6</div>
+</section>
+
+</body>
+</html>

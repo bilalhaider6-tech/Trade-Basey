@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Stocks - TradeBase</title>
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="cards.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <a href="index.html" class="logo logo-link">
+      <img src="assets/logo.svg" alt="" class="nav-logo" width="40" height="40">
+      <span class="logo-text">TRADEBASE</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="stocks.html" class="active">Stocks</a></li>
+      <li><a href="indexes.html">Indexes</a></li>
+      <li><a href="forex.html">Forex</a></li>
+      <li><a href="portfolio.php">Portfolio</a></li>
+      <li><a href="about.html">About Us</a></li>
+    </ul>
+    <div class="profile-icon">
+      <a href="Login.html">Logout</a>
+    </div>
+  </nav>
+
+  <header class="page-header">
+    <h1>Featured Stocks</h1>
+    <p>Invest in top-performing companies</p>
+  </header>
+
+  <div class="card-container">
+    <div class="card">
+      <div class="card-media">
+        <img src="assets/logos/aapl.svg" alt="Apple Inc. logo" width="72" height="72">
+      </div>
+      <div class="card-content">
+        <h2 class="card-title">Apple Inc. (AAPL)</h2>
+        <p class="card-price">$175.34</p>
+        <p class="card-description">World's most valuable technology company, known for iPhone, Mac, and services.</p>
+        <div class="button-container">
+          <button class="buy-button" onclick="window.location.href='payment.html?type=stock&symbol=AAPL&price=175.34'">Buy</button>
+          <button class="sell-button" onclick="checkAndSell('stock', 'AAPL', 175.34)">Sell</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-media">
+        <img src="assets/logos/msft.svg" alt="Microsoft logo" width="72" height="72">
+      </div>
+      <div class="card-content">
+        <h2 class="card-title">Microsoft Corp. (MSFT)</h2>
+        <p class="card-price">$338.45</p>
+        <p class="card-description">Leading software and cloud computing company.</p>
+        <div class="button-container">
+          <button class="buy-button" onclick="window.location.href='payment.html?type=stock&symbol=MSFT&price=338.45'">Buy</button>
+          <button class="sell-button" onclick="checkAndSell('stock', 'MSFT', 338.45)">Sell</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-media">
+        <img src="assets/logos/tsla.svg" alt="Tesla logo" width="72" height="72">
+      </div>
+      <div class="card-content">
+        <h2 class="card-title">Tesla Inc. (TSLA)</h2>
+        <p class="card-price">$248.50</p>
+        <p class="card-description">Electric vehicle and clean energy company.</p>
+        <div class="button-container">
+          <button class="buy-button" onclick="window.location.href='payment.html?type=stock&symbol=TSLA&price=248.50'">Buy</button>
+          <button class="sell-button" onclick="checkAndSell('stock', 'TSLA', 248.50)">Sell</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-media">
+        <img src="assets/logos/amzn.svg" alt="Amazon logo" width="72" height="72">
+      </div>
+      <div class="card-content">
+        <h2 class="card-title">Amazon.com Inc. (AMZN)</h2>
+        <p class="card-price">$145.24</p>
+        <p class="card-description">E-commerce and cloud computing giant.</p>
+        <div class="button-container">
+          <button class="buy-button" onclick="window.location.href='payment.html?type=stock&symbol=AMZN&price=145.24'">Buy</button>
+          <button class="sell-button" onclick="checkAndSell('stock', 'AMZN', 145.24)">Sell</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-media">
+        <img src="assets/logos/googl.svg" alt="Google logo" width="72" height="72">
+      </div>
+      <div class="card-content">
+        <h2 class="card-title">Alphabet Inc. (GOOGL)</h2>
+        <p class="card-price">$138.21</p>
+        <p class="card-description">Parent company of Google, leader in internet services and AI.</p>
+        <div class="button-container">
+          <button class="buy-button" onclick="window.location.href='payment.html?type=stock&symbol=GOOGL&price=138.21'">Buy</button>
+          <button class="sell-button" onclick="checkAndSell('stock', 'GOOGL', 138.21)">Sell</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-media">
+        <img src="assets/logos/meta.svg" alt="Meta logo" width="72" height="72">
+      </div>
+      <div class="card-content">
+        <h2 class="card-title">Meta Platforms Inc. (META)</h2>
+        <p class="card-price">$378.53</p>
+        <p class="card-description">Social media and virtual reality technology company.</p>
+        <div class="button-container">
+          <button class="buy-button" onclick="window.location.href='payment.html?type=stock&symbol=META&price=378.53'">Buy</button>
+          <button class="sell-button" onclick="checkAndSell('stock', 'META', 378.53)">Sell</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-bottom">© 2026 TradeBase. All rights reserved.</div>
+  </footer>
+
+  <script>
+  async function checkAndSell(type, symbol, price) {
+      try {
+          const response = await fetch(`check_holdings.php?type=${type}&symbol=${symbol}`);
+          const data = await response.json();
+
+          if (data.quantity > 0) {
+              window.location.href = `transfer.html?type=${type}&symbol=${symbol}&price=${price}&available=${data.quantity}`;
+          } else {
+              alert('You do not own any shares of this stock to sell.');
+          }
+      } catch (error) {
+          alert('Error checking holdings. Please try again.');
+      }
+  }
+  </script>
+</body>
+</html>

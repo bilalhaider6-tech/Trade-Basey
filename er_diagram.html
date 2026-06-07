@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TradeBase ER Diagram</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f5f7fb;
+      --ink: #1f2937;
+      --muted: #64748b;
+      --line: #475569;
+      --user: #0f766e;
+      --trade: #2563eb;
+      --hold: #7c3aed;
+      --pay: #c2410c;
+      --bank: #047857;
+      --box: #ffffff;
+      --border: #cbd5e1;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: var(--page);
+    }
+
+    main {
+      width: min(1180px, calc(100vw - 32px));
+      margin: 0 auto;
+      padding: 28px 0 40px;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: clamp(24px, 3vw, 34px);
+      letter-spacing: 0;
+    }
+
+    .subtitle {
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .diagram {
+      width: 100%;
+      overflow-x: auto;
+      padding: 12px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    svg {
+      display: block;
+      min-width: 1200px;
+      width: 100%;
+      height: auto;
+    }
+
+    .entity {
+      fill: var(--box);
+      stroke: var(--border);
+      stroke-width: 1.5;
+      rx: 8;
+    }
+
+    .title {
+      fill: #ffffff;
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .field {
+      fill: var(--ink);
+      font-size: 13px;
+    }
+
+    .key {
+      font-weight: 700;
+    }
+
+    .note {
+      fill: var(--muted);
+      font-size: 12px;
+    }
+
+    .rel {
+      fill: none;
+      stroke: var(--line);
+      stroke-width: 2;
+      marker-end: url(#crow);
+    }
+
+    .rel-one {
+      fill: none;
+      stroke: var(--line);
+      stroke-width: 2;
+      marker-end: url(#one);
+    }
+
+    .rel-label {
+      fill: var(--line);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .legend {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-top: 16px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>TradeBase ER Diagram</h1>
+    <p class="subtitle">Database: test2. Source schema: database_setup.sql.</p>
+
+    <section class="diagram" aria-label="Entity relationship diagram for TradeBase database">
+      <svg viewBox="0 0 1200 720" role="img" aria-labelledby="diagramTitle diagramDesc">
+        <title id="diagramTitle">TradeBase ER Diagram</title>
+        <desc id="diagramDesc">Registration connects to transactions and user holdings. Transactions connect to payment details and bank details.</desc>
+
+        <defs>
+          <marker id="crow" viewBox="0 0 20 20" refX="17" refY="10" markerWidth="12" markerHeight="12" orient="auto">
+            <path d="M2,2 L18,10 L2,18 M2,10 L18,10" fill="none" stroke="#475569" stroke-width="2"></path>
+          </marker>
+          <marker id="one" viewBox="0 0 20 20" refX="15" refY="10" markerWidth="12" markerHeight="12" orient="auto">
+            <path d="M6,3 L6,17 M12,3 L12,17" fill="none" stroke="#475569" stroke-width="2"></path>
+          </marker>
+        </defs>
+
+        <path class="rel" d="M320 180 C410 180 425 160 500 160"></path>
+        <text class="rel-label" x="382" y="151">1 to many</text>
+        <path class="rel" d="M320 255 C410 255 425 380 500 380"></path>
+        <text class="rel-label" x="377" y="319">1 to many</text>
+        <path class="rel-one" d="M760 160 C835 160 850 110 920 110"></path>
+        <text class="rel-label" x="796" y="125">0 or 1</text>
+        <path class="rel-one" d="M760 255 C835 255 850 430 920 430"></path>
+        <text class="rel-label" x="798" y="352">0 or 1</text>
+
+        <g transform="translate(70 95)">
+          <rect class="entity" width="250" height="250"></rect>
+          <rect width="250" height="38" rx="8" fill="var(--user)"></rect>
+          <text class="title" x="16" y="25">registration</text>
+          <text class="field key" x="16" y="62">PK id : INT</text>
+          <text class="field" x="16" y="86">firstName : VARCHAR(50)</text>
+          <text class="field" x="16" y="110">lastName : VARCHAR(50)</text>
+          <text class="field key" x="16" y="134">UK email : VARCHAR(100)</text>
+          <text class="field" x="16" y="158">number : VARCHAR(15)</text>
+          <text class="field" x="16" y="182">password : VARCHAR(255)</text>
+          <text class="field" x="16" y="206">gender : CHAR(1)</text>
+          <text class="field" x="16" y="230">created_at : TIMESTAMP</text>
+        </g>
+
+        <g transform="translate(500 70)">
+          <rect class="entity" width="260" height="285"></rect>
+          <rect width="260" height="38" rx="8" fill="var(--trade)"></rect>
+          <text class="title" x="16" y="25">transactions</text>
+          <text class="field key" x="16" y="62">PK id : INT</text>
+          <text class="field key" x="16" y="86">FK user_email : VARCHAR(255)</text>
+          <text class="field" x="16" y="110">transaction_type : ENUM</text>
+          <text class="field" x="16" y="134">item_type : ENUM</text>
+          <text class="field" x="16" y="158">item_symbol : VARCHAR(20)</text>
+          <text class="field" x="16" y="182">quantity : DECIMAL(10,2)</text>
+          <text class="field" x="16" y="206">price_per_unit : DECIMAL(10,2)</text>
+          <text class="field" x="16" y="230">total_amount : DECIMAL(10,2)</text>
+          <text class="field" x="16" y="254">transaction_date : TIMESTAMP</text>
+          <text class="field" x="16" y="278">status : ENUM</text>
+        </g>
+
+        <g transform="translate(500 420)">
+          <rect class="entity" width="260" height="205"></rect>
+          <rect width="260" height="38" rx="8" fill="var(--hold)"></rect>
+          <text class="title" x="16" y="25">user_holdings</text>
+          <text class="field key" x="16" y="62">PK id : INT</text>
+          <text class="field key" x="16" y="86">FK user_email : VARCHAR(255)</text>
+          <text class="field" x="16" y="110">item_type : ENUM</text>
+          <text class="field" x="16" y="134">item_symbol : VARCHAR(20)</text>
+          <text class="field" x="16" y="158">quantity : DECIMAL(10,2)</text>
+          <text class="field" x="16" y="182">purchase_price : DECIMAL(10,2)</text>
+          <text class="note" x="16" y="198">Unique: user_email + item_type + item_symbol</text>
+        </g>
+
+        <g transform="translate(920 50)">
+          <rect class="entity" width="250" height="205"></rect>
+          <rect width="250" height="38" rx="8" fill="var(--pay)"></rect>
+          <text class="title" x="16" y="25">payment_details</text>
+          <text class="field key" x="16" y="62">PK id : INT</text>
+          <text class="field key" x="16" y="86">FK transaction_id : INT</text>
+          <text class="field" x="16" y="110">payment_method : ENUM</text>
+          <text class="field" x="16" y="134">card_number : VARCHAR(255)</text>
+          <text class="field" x="16" y="158">expiry_date : VARCHAR(7)</text>
+          <text class="field" x="16" y="182">cvv : VARCHAR(255)</text>
+          <text class="field" x="16" y="198">status : ENUM</text>
+        </g>
+
+        <g transform="translate(920 385)">
+          <rect class="entity" width="250" height="205"></rect>
+          <rect width="250" height="38" rx="8" fill="var(--bank)"></rect>
+          <text class="title" x="16" y="25">bank_details</text>
+          <text class="field key" x="16" y="62">PK id : INT</text>
+          <text class="field key" x="16" y="86">FK transaction_id : INT</text>
+          <text class="field" x="16" y="110">bank_name : VARCHAR(255)</text>
+          <text class="field" x="16" y="134">account_number : VARCHAR(255)</text>
+          <text class="field" x="16" y="158">ifsc_code : VARCHAR(20)</text>
+          <text class="field" x="16" y="182">account_holder_name : VARCHAR(255)</text>
+          <text class="field" x="16" y="198">status : ENUM</text>
+        </g>
+      </svg>
+    </section>
+
+    <div class="legend" aria-label="Diagram notes">
+      <span><i class="swatch" style="background: var(--user);"></i>User registration and login data</span>
+      <span><i class="swatch" style="background: var(--trade);"></i>Buy/sell transaction records</span>
+      <span><i class="swatch" style="background: var(--hold);"></i>Current user portfolio holdings</span>
+      <span><i class="swatch" style="background: var(--pay);"></i>Card payment details</span>
+      <span><i class="swatch" style="background: var(--bank);"></i>Bank transfer details</span>
+    </div>
+  </main>
+</body>
+</html>

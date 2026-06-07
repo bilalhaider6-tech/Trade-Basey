@@ -1,0 +1,190 @@
+@import url('theme.css');
+
+html,
+body {
+  display: grid;
+  min-height: 100%;
+  width: 100%;
+  place-items: center;
+  padding: 1.5rem;
+}
+
+.auth-page {
+  width: 100%;
+  max-width: 420px;
+}
+
+.auth-brand {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.auth-brand h1 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  background: var(--gradient-brand);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: 0.04em;
+}
+
+.auth-brand p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-top: 0.35rem;
+}
+
+.wrapper {
+  width: 100%;
+  background: var(--bg-card);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-md), var(--shadow-glow);
+  overflow: hidden;
+  backdrop-filter: blur(16px);
+}
+
+.wrapper .title {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  text-align: center;
+  padding: 1.5rem;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border-subtle);
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.wrapper form {
+  padding: 1.75rem 2rem 2rem;
+}
+
+.wrapper form .field {
+  height: 52px;
+  width: 100%;
+  margin-top: 1.25rem;
+  position: relative;
+}
+
+.wrapper form .field input {
+  height: 100%;
+  width: 100%;
+  outline: none;
+  font-size: 1rem;
+  padding-left: 1.15rem;
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  transition: border-color var(--transition), box-shadow var(--transition);
+  color: var(--text-primary);
+}
+
+.wrapper form .field input:focus,
+form .field input:valid {
+  border-color: var(--border-glow);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+.wrapper form .field label {
+  position: absolute;
+  top: 50%;
+  left: 1.15rem;
+  color: var(--text-muted);
+  font-weight: 500;
+  font-size: 1rem;
+  pointer-events: none;
+  transform: translateY(-50%);
+  transition: all 0.25s ease;
+}
+
+form .field input:focus ~ label,
+form .field input:valid ~ label {
+  top: 0;
+  font-size: 0.75rem;
+  color: var(--accent-cyan);
+  background: var(--bg-elevated);
+  padding: 0 0.35rem;
+  transform: translateY(-50%);
+  border-radius: 4px;
+}
+
+form .content {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  margin: 1rem 0 0.25rem;
+  font-size: 0.9rem;
+}
+
+form .content .checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+form .content label {
+  color: var(--text-secondary);
+  user-select: none;
+}
+
+form .content .pass-link a {
+  color: var(--accent-cyan);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+form .content .pass-link a:hover {
+  text-decoration: underline;
+}
+
+form .field input[type="submit"] {
+  color: #fff;
+  border: none;
+  margin-top: 0.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  background: var(--gradient-brand);
+  box-shadow: 0 4px 20px rgba(59, 130, 246, 0.4);
+}
+
+form .field input[type="submit"]:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(59, 130, 246, 0.5);
+}
+
+form .field input[type="submit"]:active {
+  transform: translateY(0);
+}
+
+form .signup-link {
+  color: var(--text-secondary);
+  margin-top: 1.25rem;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+form .signup-link a {
+  color: var(--accent-cyan);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+form .signup-link a:hover {
+  text-decoration: underline;
+}
+
+.error-message {
+  color: #fca5a5 !important;
+  text-align: center;
+  margin-bottom: 0.5rem;
+  background: rgba(239, 68, 68, 0.12);
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  font-size: 0.9rem;
+  display: none;
+}

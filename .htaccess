@@ -1,0 +1,11 @@
+AddType text/css .css
+<FilesMatch "\.(css)$">
+    Header set Content-Type "text/css"
+</FilesMatch>
+
+<IfModule mod_headers.c>
+    Header set Access-Control-Allow-Origin "*"
+</IfModule>
+
+Options +FollowSymLinks
+RewriteEngine On 

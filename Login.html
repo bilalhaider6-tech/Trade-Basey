@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | TradeBase</title>
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="login.css">
+</head>
+<body>
+  <div class="auth-page">
+    <div class="auth-brand">
+      <h1>TRADEBASE</h1>
+      <p>Sign in to your account</p>
+    </div>
+    <div class="wrapper">
+      <div class="title">Welcome back</div>
+      <form action="login_verify.php" method="post">
+        <div class="error-message" id="error-msg">Invalid email or password</div>
+        <div class="field">
+          <input type="text" name="email" required>
+          <label>Email address</label>
+        </div>
+        <div class="field">
+          <input type="password" name="password" required>
+          <label>Password</label>
+        </div>
+        <div class="content">
+          <div class="checkbox">
+            <input type="checkbox" id="remember-me">
+            <label for="remember-me">Remember me</label>
+          </div>
+          <div class="pass-link">
+            <a href="#">Forgot password?</a>
+          </div>
+        </div>
+        <div class="field">
+          <input type="submit" value="Sign in">
+        </div>
+        <div class="signup-link">
+          Not a member? <a href="register.html">Create account</a>
+        </div>
+      </form>
+    </div>
+  </div>
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('error') === '1') {
+      document.getElementById('error-msg').style.display = 'block';
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,219 @@
+@import url('theme.css');
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1.5rem;
+}
+
+.auth-page-wrap {
+  width: 100%;
+  max-width: 720px;
+}
+
+.auth-brand {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.auth-brand h1 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  background: var(--gradient-brand);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.auth-brand p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-top: 0.35rem;
+}
+
+.container {
+  width: 100%;
+  background: var(--bg-card);
+  padding: 2rem 2.25rem;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-md), var(--shadow-glow);
+  backdrop-filter: blur(16px);
+}
+
+.container .title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.25rem;
+}
+
+.container .title::before {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--gradient-brand);
+  margin-bottom: 1rem;
+}
+
+.content form .user-details {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin: 1.25rem 0 0.5rem;
+  gap: 0 1rem;
+}
+
+form .user-details .input-box {
+  margin-bottom: 1.25rem;
+  width: calc(50% - 0.5rem);
+}
+
+form .input-box span.details {
+  display: block;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+}
+
+.user-details .input-box input {
+  height: 48px;
+  width: 100%;
+  outline: none;
+  font-size: 0.95rem;
+  border-radius: var(--radius-md);
+  padding: 0 1rem;
+  border: 1px solid var(--border-subtle);
+  background: rgba(15, 23, 42, 0.6);
+  color: var(--text-primary);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.user-details .input-box input::placeholder {
+  color: var(--text-muted);
+}
+
+.user-details .input-box input:focus {
+  border-color: var(--border-glow);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+form .gender-details .gender-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  display: block;
+  margin-bottom: 0.75rem;
+}
+
+form .category {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 0.5rem 0 1rem;
+}
+
+form .category label {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: rgba(15, 23, 42, 0.4);
+  transition: border-color var(--transition), background var(--transition);
+}
+
+form .category label .gender {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+form .category label .dot {
+  height: 14px;
+  width: 14px;
+  border-radius: 50%;
+  margin-right: 0.5rem;
+  background: var(--text-muted);
+  border: 2px solid transparent;
+  transition: all var(--transition);
+}
+
+#dot-1:checked ~ .category label[for="dot-1"],
+#dot-2:checked ~ .category label[for="dot-2"],
+#dot-3:checked ~ .category label[for="dot-3"] {
+  border-color: var(--border-glow);
+  background: rgba(59, 130, 246, 0.1);
+}
+
+#dot-1:checked ~ .category label[for="dot-1"] .dot,
+#dot-2:checked ~ .category label[for="dot-2"] .dot,
+#dot-3:checked ~ .category label[for="dot-3"] .dot {
+  background: var(--accent-blue);
+  box-shadow: 0 0 8px rgba(59, 130, 246, 0.5);
+}
+
+form input[type="radio"] {
+  display: none;
+}
+
+form .button {
+  margin: 1.5rem 0 0;
+}
+
+form .button input {
+  height: 50px;
+  width: 100%;
+  border-radius: var(--radius-md);
+  border: none;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  background: var(--gradient-brand);
+  box-shadow: 0 4px 20px rgba(59, 130, 246, 0.4);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+form .button input:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(59, 130, 246, 0.5);
+}
+
+.signup-link {
+  text-align: center;
+  margin-top: 1.25rem;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.signup-link a {
+  color: var(--accent-cyan);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.signup-link a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 584px) {
+  .container {
+    padding: 1.5rem;
+  }
+
+  form .user-details .input-box {
+    width: 100%;
+  }
+
+  form .category {
+    flex-direction: column;
+  }
+}
